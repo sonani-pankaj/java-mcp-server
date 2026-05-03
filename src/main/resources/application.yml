@@ -1,0 +1,32 @@
+spring:
+  application:
+    name: splunk-mcp-agent
+  main:
+    banner-mode: off
+  ai:
+    ollama:
+      base-url: http://localhost:11434
+      chat:
+        model: qwen2.5:7b
+        options:
+          temperature: 0.2
+          num_ctx: 8192
+    mcp:
+      server:
+        stdio: true
+  autoconfigure: 
+    exclude: 
+    - org.springframework.ai.autoconfigure.mcp.server.MpcServerAutoConfiguration
+
+logging:
+  level:
+    root: WARN
+  # In STDIO MCP mode, we must not write logs to standard output as it breaks the protocol.
+  # We should route logs to a file or standard error.
+  file:
+    name: agent-error.log
+
+splunk:
+  url: "https://localhost:8089"
+  token: "replace-with-your-token"
+  index: "main"
